@@ -34,14 +34,25 @@ export async function createEntry(
   return await response.json()
 }
 
+export type ActionContext = {
+  actor_id?: string
+  actor_name?: string
+  receipt_no?: string
+  auth_mode?: string
+  device_id?: string
+  request_key?: string
+  now?: string
+}
+
 export async function runAction(
   key: string,
   id: number,
   action: string,
+  context: ActionContext = {},
 ): Promise<ActionResult> {
   const response = await request(`/api/${key}/${id}/actions`, {
     method: 'POST',
-    body: JSON.stringify({ action }),
+    body: JSON.stringify({ action, ...context }),
   })
   return await response.json()
 }

@@ -19,6 +19,7 @@ class ActionResult(BaseModel):
     ok: bool
     message: str
     entry: dict[str, Any] | None = None
+    code: str | None = None
 
 
 class EntryPayload(BaseModel):
@@ -29,3 +30,12 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 夜班代办核验上下文：应急救护「开始救护」时核验临时代班回执与实际经办人
+    actor_id: str | None = None
+    actor_name: str | None = None
+    receipt_no: str | None = None
+    auth_mode: str | None = None
+    device_id: str | None = None
+    request_key: str | None = None
+    now: str | None = None
+    context: dict[str, Any] = Field(default_factory=dict)

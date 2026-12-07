@@ -64,7 +64,12 @@ class BaseModuleService:
         rows.append(entry)
         return entry, []
 
-    def run_action(self, entry_id: int, action: str) -> tuple[dict[str, Any] | None, str]:
+    def run_action(
+        self,
+        entry_id: int,
+        action: str,
+        context: dict[str, Any] | None = None,
+    ) -> tuple[dict[str, Any] | None, str]:
         with store.edit(self.MODULE):
             result = self._run_action(entry_id, action)
         # 跨模块联动：状态变更后触发关联业务（必须在事务外执行，避免嵌套事务锁定）

@@ -20,3 +20,5 @@ uvloop==0.23.0
 watchfiles==1.3.0
 websockets==17.4
 pytest
+# FastAPI TestClient 与 scripts/ 场景核对脚本需要（原测试套件的运行依赖）
+httpx>=0.27
